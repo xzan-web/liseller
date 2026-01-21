@@ -5,23 +5,18 @@
   --font-display: 'Clash Display', system-ui, sans-serif;
   --font-sans: 'Satoshi', system-ui, sans-serif;
   
-  /* Colors - Charcoal + Lime */
-  --color-background: #18181B;
-  --color-surface: #27272A;
-  --color-surface-hover: #3F3F46;
-  --color-border: #52525B;
-  --color-text-primary: #FAFAFA;
-  --color-text-secondary: #A1A1AA;
-  --color-accent: #84CC16;
-  --color-accent-hover: #A3E635;
+  /* Colors - Light Theme with Blue Accent */
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F9FAFB;
+  --color-border: #E5E7EB;
+  --color-text-primary: #111827;
+  --color-text-secondary: #4B5563;
+  --color-accent: #0A66C2;
+  --color-accent-hover: #004182;
 }
 
 /* Animations */
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(30px, -20px) scale(1.1); }
-}
-
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -37,11 +32,6 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(132, 204, 22, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(132, 204, 22, 0.5); }
-}
-
 /* Animation utility classes */
 .animate-fade-in {
   animation: fadeIn 0.6s ease-out forwards;
@@ -53,14 +43,6 @@
 
 .animate-slide-in-right {
   animation: slideInRight 0.6s ease-out forwards;
-}
-
-.animate-float {
-  animation: float 60s ease-in-out infinite;
-}
-
-.animate-glow-pulse {
-  animation: glowPulse 2s ease-in-out infinite;
 }
 
 /* Stagger delays */
@@ -93,78 +75,35 @@ html, body {
 .bg-accent { background-color: var(--color-accent); }
 .border-border { border-color: var(--color-border); }
 
-/* Mesh gradient background */
-.mesh-gradient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.mesh-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.15;
-}
-
-.mesh-blob-1 {
-  width: 600px;
-  height: 600px;
-  background: #84CC16;
-  top: -200px;
-  left: 20%;
-  animation: float 60s ease-in-out infinite;
-}
-
-.mesh-blob-2 {
-  width: 500px;
-  height: 500px;
-  background: #14B8A6;
-  top: 50%;
-  right: -100px;
-  animation: float 45s ease-in-out infinite reverse;
-}
-
-.mesh-blob-3 {
-  width: 400px;
-  height: 400px;
-  background: #A855F7;
-  bottom: -100px;
-  left: 10%;
-  animation: float 55s ease-in-out infinite;
-  animation-delay: -20s;
-}
-
-/* Bento card styles */
+/* Bento card styles - flat design */
 .bento-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 24px;
-  padding: 24px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 16px 0;
+  box-shadow: none;
   transition: all 0.3s ease;
 }
 
 @media (min-width: 768px) {
   .bento-card {
-    padding: 32px;
+    padding: 24px 0;
   }
 }
 
 .bento-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-accent);
-  box-shadow: 0 0 30px rgba(132, 204, 22, 0.15);
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 /* Button styles */
 .btn-primary {
   background: var(--color-accent);
-  color: var(--color-background);
+  color: #FFFFFF;
   font-weight: 600;
   padding: 16px 32px;
-  border-radius: 12px;
+  border-radius: 8px;
   transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
@@ -175,16 +114,16 @@ html, body {
 
 .btn-primary:hover {
   background: var(--color-accent-hover);
-  box-shadow: 0 0 30px rgba(132, 204, 22, 0.4);
+  box-shadow: 0 4px 12px rgba(10, 102, 194, 0.3);
   transform: translateY(-2px);
 }
 
 .btn-secondary {
   background: transparent;
   color: var(--color-text-primary);
-  border: 1px solid var(--color-border);
+  border: 1px solid #D1D5DB;
   padding: 16px 32px;
-  border-radius: 12px;
+  border-radius: 8px;
   transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
@@ -194,15 +133,17 @@ html, body {
 }
 
 .btn-secondary:hover {
+  background: #F9FAFB;
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
 
 /* Glass effect for header */
 .glass {
-  background: rgba(24, 24, 27, 0.8);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #E5E7EB;
 }
 
 /* Scrollbar styling */
@@ -211,104 +152,29 @@ html, body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-background);
+  background: #FFFFFF;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
+  background: #D1D5DB;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-surface-hover);
+  background: #9CA3AF;
 }
 
 /* Selection color */
 ::selection {
-  background: rgba(132, 204, 22, 0.3);
+  background: rgba(10, 102, 194, 0.2);
   color: var(--color-text-primary);
 }
 
-/* ============================================
-   LIGHT THEME
-   ============================================ */
-
-.light-theme {
-  /* Light Theme Color Variables - Dark Gray + Blue Accent */
-  --color-background: #FFFFFF;
-  --color-surface: #FFFFFF;
-  --color-surface-hover: #F9FAFB;
-  --color-border: #E5E7EB;
-  --color-text-primary: #111827;
-  --color-text-secondary: #4B5563;
-  --color-accent: #0A66C2;
-  --color-accent-hover: #004182;
-}
-
-/* Light theme glass effect */
-.light-theme .glass {
-  background: rgba(255, 255, 255, 0.9);
-  border-bottom: 1px solid #E5E7EB;
-}
-
-/* Light theme - Remove bento card styling (flat design) */
-.light-theme .bento-card {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 16px 0;
-  box-shadow: none;
-}
-
-.light-theme .bento-card:hover {
-  transform: none;
-  border-color: transparent;
-  box-shadow: none;
-}
-
-/* Light theme button primary */
-.light-theme .btn-primary {
-  color: #FFFFFF;
-  border-radius: 8px;
-}
-
-.light-theme .btn-primary:hover {
-  box-shadow: 0 4px 12px rgba(10, 102, 194, 0.3);
-}
-
-/* Light theme button secondary */
-.light-theme .btn-secondary {
-  border-color: #D1D5DB;
-  border-radius: 8px;
-}
-
-.light-theme .btn-secondary:hover {
-  background: #F9FAFB;
-}
-
-/* Light theme selection color */
-.light-theme ::selection {
-  background: rgba(10, 102, 194, 0.2);
-}
-
-/* Light theme scrollbar */
-.light-theme ::-webkit-scrollbar-track {
-  background: #FFFFFF;
-}
-
-.light-theme ::-webkit-scrollbar-thumb {
-  background: #D1D5DB;
-}
-
-.light-theme ::-webkit-scrollbar-thumb:hover {
-  background: #9CA3AF;
-}
-
-/* Light theme section dividers */
-.light-theme section {
+/* Section dividers */
+section {
   border-bottom: 1px solid #F3F4F6;
 }
 
-.light-theme section:last-of-type {
+section:last-of-type {
   border-bottom: none;
 }

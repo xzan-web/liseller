@@ -1,6 +1,6 @@
 import AnnouncementBar from '@/components/AnnouncementBar'
 import Header from '@/components/Header'
-import Hero from '@/components/Hero'
+import HeroLight from '@/components/HeroLight'
 import SocialProof from '@/components/SocialProof'
 import Features from '@/components/Features'
 import DemoSection from '@/components/DemoSection'
@@ -13,15 +13,13 @@ import CommentsExamples from '@/components/CommentsExamples'
 import Pricing from '@/components/Pricing'
 import FAQ from '@/components/FAQ'
 import Footer from '@/components/Footer'
-import SocialActivityToast from '@/components/SocialActivityToast'
-import TemplatesModal from '@/components/TemplatesModal'
 
 export default function Home() {
   return (
     <main className="min-h-screen">
       <AnnouncementBar />
       <Header />
-      <Hero />
+      <HeroLight />
       <SocialProof />
       <Features />
       <DemoSection />
@@ -34,8 +32,6 @@ export default function Home() {
       <Pricing />
       <FAQ />
       <Footer />
-      <SocialActivityToast />
-      <TemplatesModal />
     </main>
   )
 }

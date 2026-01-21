@@ -32,13 +32,7 @@ export default function RootLayout({
           rel="stylesheet" 
         />
       </head>
-      <body className="font-sans antialiased">
-        {/* Mesh gradient background */}
-        <div className="mesh-gradient">
-          <div className="mesh-blob mesh-blob-1" />
-          <div className="mesh-blob mesh-blob-2" />
-          <div className="mesh-blob mesh-blob-3" />
-        </div>
+      <body className="font-sans antialiased light-theme bg-background">
         {children}
       </body>
     </html>
