@@ -17,7 +17,7 @@ export default function DemoSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8 md:mb-12">
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-text-primary">
             Turn your LinkedIn into growth machine.{' '}
             <span className="text-accent">See it in action.</span>
           </h2>
@@ -31,8 +31,8 @@ export default function DemoSection() {
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 md:px-6 md:py-3 rounded-xl text-sm md:text-base font-medium transition-all ${
                 activeTab === tab.id
-                  ? 'bg-accent text-background'
-                  : 'bg-surface border border-border text-text-secondary hover:text-text-primary hover:border-accent'
+                  ? 'bg-gray-200 text-gray-900'
+                  : 'bg-surface border border-border text-text-secondary hover:text-text-primary hover:border-gray-400'
               }`}
             >
               {tab.label}
@@ -72,19 +72,15 @@ export default function DemoSection() {
           )}
 
           {activeTab === 'interactive-demo' && (
-            <div className="aspect-video bg-background flex items-center justify-center">
-              <div className="text-center p-8">
-                <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-4">
-                  <span className="text-3xl">🖱️</span>
-                </div>
-                <p className="text-text-primary font-medium mb-2">Interactive Demo</p>
-                <p className="text-text-secondary text-sm mb-4">
-                  Try LiSeller campaign setup yourself
-                </p>
-                <CTAButton href="#" variant="secondary">
-                  Launch Demo
-                </CTAButton>
-              </div>
+            <div className="aspect-video">
+              <iframe
+                src="https://demo.arcade.software/qVJdGI65pP7FRmBhcHdY?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true"
+                title="LiSeller Interactive Demo"
+                loading="lazy"
+                allowFullScreen
+                allow="clipboard-write"
+                className="w-full h-full border-0"
+              />
             </div>
           )}
         </div>
@@ -94,6 +90,9 @@ export default function DemoSection() {
           <CTAButton href="#start-free-trial" size="large">
             Start Free Trial →
           </CTAButton>
+          <p className="text-text-secondary text-sm mt-3">
+            7 days free · Cancel anytime
+          </p>
         </div>
       </div>
     </section>

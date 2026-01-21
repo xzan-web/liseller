@@ -35,7 +35,7 @@ export default function Hero() {
 
             {/* Micro-copy */}
             <p className="text-text-secondary text-sm animate-slide-up delay-300">
-              7 days free · Cancel anytime · 2 min setup
+              7 days free · Cancel anytime · 5 min setup
             </p>
           </div>
 

@@ -1,4 +1,5 @@
 import CTAButton from './CTAButton'
+import { HelpCircle } from 'lucide-react'
 
 export default function Features() {
   return (
@@ -6,7 +7,7 @@ export default function Features() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-text-primary">
             AI agent that operates 24/7{' '}
             <br className="hidden sm:block" />
             to enhance your LinkedIn organic growth.
@@ -19,89 +20,158 @@ export default function Features() {
         </div>
 
         {/* Result statement */}
-        <p className="text-center text-xl md:text-2xl font-semibold text-text-primary mb-12">
+        <h3 className="text-center text-xl md:text-2xl font-semibold text-text-primary mb-12">
           The result? <span className="text-accent">Increased profile views, more followers, and valuable new connections.</span>
-        </p>
+        </h3>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-12">
-          {/* Profile Views Card - Large */}
-          <div className="bento-card md:col-span-2 lg:col-span-2">
-            <h3 className="font-display text-xl md:text-2xl font-bold mb-4">
-              Skyrocket Your LinkedIn Profile Views
-            </h3>
-            <div className="bg-background rounded-xl p-4 md:p-6">
-              {/* Chart placeholder */}
-              <div className="flex items-end justify-between h-40 md:h-48 gap-2">
-                {[20, 35, 45, 30, 55, 80, 100].map((height, i) => (
-                  <div
-                    key={i}
-                    className="flex-1 bg-accent/20 rounded-t transition-all hover:bg-accent/40"
-                    style={{ height: `${height}%` }}
-                  />
-                ))}
-              </div>
-              <div className="flex items-center justify-between mt-4">
-                <div>
-                  <p className="font-display text-3xl md:text-4xl font-bold text-accent">590</p>
-                  <p className="text-text-secondary text-sm">profile views in the last 7 days</p>
+        {/* Two-column LinkedIn Analytics Style Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-12">
+          {/* Profile Views Card - LinkedIn Style */}
+          <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+            <div className="p-6">
+              <div className="flex items-center gap-2 mb-4 group relative">
+                <h4 className="text-lg font-semibold text-gray-900">
+                  Skyrocket Your LinkedIn Profile Views
+                </h4>
+                <HelpCircle className="w-4 h-4 text-gray-400 cursor-help" />
+                <div className="absolute left-0 top-full mt-2 w-64 p-3 bg-white rounded-lg shadow-xl border border-gray-200 text-sm text-gray-600 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
+                  <p className="font-medium text-gray-900 mb-1">Profile Views</p>
+                  <p>The number of times your profile was viewed. This shows the growth in visibility since using LiSeller.</p>
                 </div>
-                <span className="text-accent font-semibold">+294.7% since last week</span>
+              </div>
+              {/* Stats row */}
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-4xl font-bold text-gray-900">590</span>
+                <div className="flex flex-col">
+                  <span className="text-sm font-bold text-gray-900 leading-[1]">Profile</span>
+                  <span className="text-sm font-bold text-gray-900 leading-[1]">views</span>
+                </div>
+                <span className="text-sm font-medium text-green-600 bg-green-50 px-2 py-1 rounded">
+                  ↑ 294.7% past 7 days
+                </span>
+              </div>
+              
+              {/* LinkedIn-style line chart - Cumulative Profile Views: 40, 95, 160, 230, 325, 445, 590 */}
+              <div className="flex">
+                {/* Y-axis */}
+                <div className="flex flex-col justify-between h-32 pr-2 text-right min-w-[28px]">
+                  <span className="text-xs text-gray-400">600</span>
+                  <span className="text-xs text-gray-400">450</span>
+                  <span className="text-xs text-gray-400">300</span>
+                  <span className="text-xs text-gray-400">150</span>
+                  <span className="text-xs text-gray-400">0</span>
+                </div>
+                
+                {/* Chart */}
+                <div className="flex-1">
+                  <div className="h-32 relative border-l border-b border-gray-200">
+                    <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      {/* Grid lines */}
+                      <line x1="0" y1="25" x2="100" y2="25" stroke="#E5E7EB" strokeWidth="0.5" strokeDasharray="2" />
+                      <line x1="0" y1="50" x2="100" y2="50" stroke="#E5E7EB" strokeWidth="0.5" strokeDasharray="2" />
+                      <line x1="0" y1="75" x2="100" y2="75" stroke="#E5E7EB" strokeWidth="0.5" strokeDasharray="2" />
+                      
+                      {/* Area fill - cumulative: 40, 95, 160, 230, 325, 445, 590 as % of 600 */}
+                      <path 
+                        d="M0,93.3 L16.67,84.2 L33.33,73.3 L50,61.7 L66.67,45.8 L83.33,25.8 L100,1.7 L100,100 L0,100 Z" 
+                        fill="rgba(10, 102, 194, 0.1)"
+                      />
+                      
+                      {/* Line */}
+                      <path 
+                        d="M0,93.3 L16.67,84.2 L33.33,73.3 L50,61.7 L66.67,45.8 L83.33,25.8 L100,1.7" 
+                        fill="none"
+                        stroke="#0A66C2"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </div>
+                  <div className="flex justify-between mt-2">
+                    {['Jan 13', 'Jan 14', 'Jan 15', 'Jan 16', 'Jan 17', 'Jan 18', 'Jan 19'].map((date, i) => (
+                      <span key={i} className="text-xs text-gray-500">{date}</span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Unified Inbox Card */}
-          <div className="bento-card row-span-2 flex flex-col">
-            <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mb-4">
-              <span className="text-2xl">📥</span>
-            </div>
-            <h3 className="font-display text-xl md:text-2xl font-bold mb-2">
-              Unified Inbox
-            </h3>
-            <p className="text-text-secondary mb-4 flex-1">
-              Every comment you post can generate replies. Unified Inbox collects 
-              all conversations in one place, so you never miss an opportunity.
-            </p>
-            <div className="bg-background rounded-xl p-4 space-y-3">
-              {[
-                { name: 'Sarah M.', message: 'Great insight! Let\'s connect...', time: '2m' },
-                { name: 'John D.', message: 'Exactly what I needed!', time: '5m' },
-                { name: 'Lisa K.', message: 'Can you share more about...', time: '12m' },
-              ].map((msg) => (
-                <div key={msg.name} className="flex items-center gap-3 p-2 rounded-lg hover:bg-surface transition-colors">
-                  <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center text-sm">
-                    {msg.name[0]}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-text-primary text-sm font-medium truncate">{msg.name}</p>
-                    <p className="text-text-secondary text-xs truncate">{msg.message}</p>
-                  </div>
-                  <span className="text-text-secondary text-xs">{msg.time}</span>
+          {/* Impressions Card - LinkedIn Style */}
+          <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+            <div className="p-6">
+              <div className="flex items-center gap-2 mb-4 group relative">
+                <h4 className="text-lg font-semibold text-gray-900">
+                  Boost Your Posts Impressions
+                </h4>
+                <HelpCircle className="w-4 h-4 text-gray-400 cursor-help" />
+                <div className="absolute left-0 top-full mt-2 w-64 p-3 bg-white rounded-lg shadow-xl border border-gray-200 text-sm text-gray-600 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
+                  <p className="font-medium text-gray-900 mb-1">Content Performance — Impressions</p>
+                  <p>The number of times your posts were displayed on screen. The graph shows the change in impressions on each day.</p>
                 </div>
-              ))}
+              </div>
+              {/* Stats row */}
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-4xl font-bold text-gray-900">371</span>
+                <div className="flex flex-col">
+                  <span className="text-sm font-bold text-gray-900 leading-[1]">Post</span>
+                  <span className="text-sm font-bold text-gray-900 leading-[1]">impressions</span>
+                </div>
+                <span className="text-sm font-medium text-green-600 bg-green-50 px-2 py-1 rounded">
+                  ↑ 666.7% past 7 days
+                </span>
+              </div>
+              
+              {/* LinkedIn-style line chart - Cumulative Impressions: 15, 37, 67, 105, 161, 246, 371 */}
+              <div className="flex">
+                {/* Y-axis */}
+                <div className="flex flex-col justify-between h-32 pr-2 text-right min-w-[28px]">
+                  <span className="text-xs text-gray-400">400</span>
+                  <span className="text-xs text-gray-400">300</span>
+                  <span className="text-xs text-gray-400">200</span>
+                  <span className="text-xs text-gray-400">100</span>
+                  <span className="text-xs text-gray-400">0</span>
+                </div>
+                
+                {/* Chart */}
+                <div className="flex-1">
+                  <div className="h-32 relative border-l border-b border-gray-200">
+                    <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      {/* Grid lines */}
+                      <line x1="0" y1="25" x2="100" y2="25" stroke="#E5E7EB" strokeWidth="0.5" strokeDasharray="2" />
+                      <line x1="0" y1="50" x2="100" y2="50" stroke="#E5E7EB" strokeWidth="0.5" strokeDasharray="2" />
+                      <line x1="0" y1="75" x2="100" y2="75" stroke="#E5E7EB" strokeWidth="0.5" strokeDasharray="2" />
+                      
+                      {/* Area fill - cumulative: 15, 37, 67, 105, 161, 246, 371 as % of 400 */}
+                      <path 
+                        d="M0,96.3 L16.67,90.8 L33.33,83.3 L50,73.8 L66.67,59.8 L83.33,38.5 L100,7.3 L100,100 L0,100 Z" 
+                        fill="rgba(10, 102, 194, 0.1)"
+                      />
+                      
+                      {/* Line */}
+                      <path 
+                        d="M0,96.3 L16.67,90.8 L33.33,83.3 L50,73.8 L66.67,59.8 L83.33,38.5 L100,7.3" 
+                        fill="none"
+                        stroke="#0A66C2"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </div>
+                  
+                  {/* Date labels */}
+                  <div className="flex justify-between mt-2">
+                    {['Jan 13', 'Jan 14', 'Jan 15', 'Jan 16', 'Jan 17', 'Jan 18', 'Jan 19'].map((date, i) => (
+                      <span key={i} className="text-xs text-gray-500">{date}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-
-          {/* Impressions Card */}
-          <div className="bento-card">
-            <h3 className="font-display text-xl font-bold mb-4">
-              Boost Your Posts Impressions
-            </h3>
-            <div className="flex items-center gap-4 mb-2">
-              <p className="font-display text-3xl font-bold text-accent">371</p>
-              <span className="text-accent font-semibold text-sm">+666.7%</span>
-            </div>
-            <p className="text-text-secondary text-sm">Impressions in past 7 days</p>
-          </div>
-
-          {/* 24/7 Badge Card */}
-          <div className="bento-card flex flex-col items-center justify-center text-center py-8">
-            <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mb-4">
-              <span className="text-3xl">⚡</span>
-            </div>
-            <p className="font-display text-2xl font-bold">24/7</p>
-            <p className="text-text-secondary">Always Active</p>
           </div>
         </div>
 
@@ -111,7 +181,7 @@ export default function Features() {
             Start Free Trial
           </CTAButton>
           <p className="text-text-secondary text-sm mt-3">
-            7 days free · Cancel anytime · 2 min setup
+            7 days free · Cancel anytime · 5 min setup
           </p>
         </div>
       </div>

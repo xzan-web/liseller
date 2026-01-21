@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { X } from 'lucide-react'
 
 export default function SocialActivityToast() {
   const [isVisible, setIsVisible] = useState(false)
@@ -44,9 +45,7 @@ export default function SocialActivityToast() {
           className="ml-2 text-text-secondary hover:text-text-primary transition-colors"
           aria-label="Close"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <X className="w-4 h-4" />
         </button>
       </div>
     </div>

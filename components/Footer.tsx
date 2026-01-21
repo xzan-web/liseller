@@ -1,8 +1,10 @@
+import Image from 'next/image'
+
 const footerLinks = [
   { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Blog', href: 'https://www.liseller.com/linkedin-growth-blog' },
   { label: 'Pricing', href: '#pricing' },
-  { label: 'Strategies', href: '/linkedin-growth-strategies' },
+  { label: 'Strategies', href: 'https://www.liseller.com/linkedin-growth-strategies' },
 ]
 
 export default function Footer() {
@@ -11,10 +13,14 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2">
-            <span className="font-display text-xl font-bold text-text-primary">
-              Li<span className="text-accent">Seller</span>
-            </span>
+          <a href="/" className="flex items-center">
+            <Image 
+              src="/logo-liseller.svg" 
+              alt="LiSeller" 
+              width={120} 
+              height={63}
+              className="h-12 w-auto"
+            />
           </a>
 
           {/* Links */}

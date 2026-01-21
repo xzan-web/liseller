@@ -228,3 +228,87 @@ html, body {
   background: rgba(132, 204, 22, 0.3);
   color: var(--color-text-primary);
 }
+
+/* ============================================
+   LIGHT THEME
+   ============================================ */
+
+.light-theme {
+  /* Light Theme Color Variables - Dark Gray + Blue Accent */
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F9FAFB;
+  --color-border: #E5E7EB;
+  --color-text-primary: #111827;
+  --color-text-secondary: #4B5563;
+  --color-accent: #0A66C2;
+  --color-accent-hover: #004182;
+}
+
+/* Light theme glass effect */
+.light-theme .glass {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid #E5E7EB;
+}
+
+/* Light theme - Remove bento card styling (flat design) */
+.light-theme .bento-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 16px 0;
+  box-shadow: none;
+}
+
+.light-theme .bento-card:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Light theme button primary */
+.light-theme .btn-primary {
+  color: #FFFFFF;
+  border-radius: 8px;
+}
+
+.light-theme .btn-primary:hover {
+  box-shadow: 0 4px 12px rgba(10, 102, 194, 0.3);
+}
+
+/* Light theme button secondary */
+.light-theme .btn-secondary {
+  border-color: #D1D5DB;
+  border-radius: 8px;
+}
+
+.light-theme .btn-secondary:hover {
+  background: #F9FAFB;
+}
+
+/* Light theme selection color */
+.light-theme ::selection {
+  background: rgba(10, 102, 194, 0.2);
+}
+
+/* Light theme scrollbar */
+.light-theme ::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+
+.light-theme ::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+}
+
+.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* Light theme section dividers */
+.light-theme section {
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.light-theme section:last-of-type {
+  border-bottom: none;
+}

@@ -1,4 +1,5 @@
 import CTAButton from './CTAButton'
+import { Check, HelpCircle } from 'lucide-react'
 
 const plans = [
   {
@@ -18,7 +19,7 @@ const plans = [
       aiComment: '$0.021',
     },
     cta: 'Start Free Trial',
-    href: '/start-trial?plan=small',
+    href: 'https://www.liseller.com/start-trial-final-step?plan=small&utm_source=lp.li_green',
     highlighted: false,
   },
   {
@@ -38,7 +39,7 @@ const plans = [
       aiComment: '$0.017',
     },
     cta: 'Start Free Trial',
-    href: '/start-trial?plan=medium',
+    href: 'https://www.liseller.com/start-trial?plan=medium&utm_source=lp.li_green',
     highlighted: true,
   },
   {
@@ -58,7 +59,7 @@ const plans = [
       aiComment: '$0.014',
     },
     cta: 'Start Plan Now',
-    href: '/start-plan?plan=large',
+    href: 'https://www.liseller.com/start-plan?plan=large&utm_source=lp.li_green',
     highlighted: false,
   },
 ]
@@ -68,11 +69,14 @@ export default function Pricing() {
     <section id="pricing" className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 id="start-free-trial" className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <h2 id="start-free-trial" className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-text-primary">
             Grow Your LinkedIn on Autopilot
           </h2>
           <p className="text-xl text-text-secondary">
-            Starting at Just <span className="text-accent font-bold">$47</span>!
+            Turn LinkedIn into a lead machine while you focus on your business.
+          </p>
+          <p className="text-accent text-sm mt-4 font-medium">
+            7 days free · Cancel anytime · 5 min setup
           </p>
         </div>
 
@@ -80,17 +84,24 @@ export default function Pricing() {
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`bento-card flex flex-col ${
+              className={`bg-white rounded-xl border shadow-sm flex flex-col ${
                 plan.highlighted
-                  ? 'border-accent ring-2 ring-accent/20'
-                  : ''
+                  ? 'border-accent ring-2 ring-accent/20 p-8 scale-105 z-10'
+                  : 'border-gray-200 p-6'
               }`}
             >
               {/* Header */}
               <div className="text-center mb-6">
-                <h3 className="font-display text-xl font-bold mb-2">{plan.name}</h3>
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <h3 className="font-display text-xl font-bold text-gray-900">{plan.name}</h3>
+                  {plan.highlighted && (
+                    <span className="px-2 py-0.5 bg-accent text-white text-xs font-semibold rounded-full">
+                      Most Popular
+                    </span>
+                  )}
+                </div>
                 <div className="flex items-baseline justify-center gap-1">
-                  <span className="text-text-secondary text-lg">$</span>
+                  <span className="text-gray-500 text-lg">$</span>
                   <span className="font-display text-5xl font-bold text-accent">
                     {plan.price}
                   </span>
@@ -101,8 +112,8 @@ export default function Pricing() {
               <ul className="space-y-3 mb-6 flex-1">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2 text-sm">
-                    <span className="text-accent mt-0.5">✓</span>
-                    <span className="text-text-secondary">{feature}</span>
+                    <Check className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-600">{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -117,20 +128,44 @@ export default function Pricing() {
               </CTAButton>
 
               {/* Filter costs */}
-              <div className="mt-4 pt-4 border-t border-border">
-                <p className="text-text-secondary text-xs mb-2">Filter cost:</p>
-                <div className="grid grid-cols-2 gap-1 text-xs text-text-secondary">
-                  <span>Search: {plan.filterCosts.search}</span>
-                  <span>AI Filter: {plan.filterCosts.aiFilter}</span>
-                  <span>Profile: {plan.filterCosts.profileFilter}</span>
-                  <span>AI Comment: {plan.filterCosts.aiComment}</span>
+              <div className="mt-4 pt-4 border-t border-gray-200">
+                <p className="text-gray-500 text-xs mb-2">Filter cost:</p>
+                <div className="grid grid-cols-2 gap-2 text-xs text-gray-500">
+                  <span className="group relative flex items-center gap-1 cursor-help">
+                    Search: {plan.filterCosts.search}
+                    <HelpCircle className="w-3 h-3 text-gray-400" />
+                    <span className="absolute bottom-full left-0 mb-1 w-48 p-2 bg-gray-900 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-20">
+                      Find LinkedIn posts by keywords or from specific profiles.
+                    </span>
+                  </span>
+                  <span className="group relative flex items-center gap-1 cursor-help">
+                    AI Filter: {plan.filterCosts.aiFilter}
+                    <HelpCircle className="w-3 h-3 text-gray-400" />
+                    <span className="absolute bottom-full left-0 mb-1 w-48 p-2 bg-gray-900 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-20">
+                      Smart semantic filtering of found posts (keeps only relevant ones).
+                    </span>
+                  </span>
+                  <span className="group relative flex items-center gap-1 cursor-help">
+                    Profile: {plan.filterCosts.profileFilter}
+                    <HelpCircle className="w-3 h-3 text-gray-400" />
+                    <span className="absolute bottom-full left-0 mb-1 w-48 p-2 bg-gray-900 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-20">
+                      Filter post authors by profile criteria (country, role, status, etc.).
+                    </span>
+                  </span>
+                  <span className="group relative flex items-center gap-1 cursor-help">
+                    AI Comment: {plan.filterCosts.aiComment}
+                    <HelpCircle className="w-3 h-3 text-gray-400" />
+                    <span className="absolute bottom-full left-0 mb-1 w-48 p-2 bg-gray-900 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-20">
+                      Generate a comment for the selected post using AI.
+                    </span>
+                  </span>
                 </div>
               </div>
             </div>
           ))}
         </div>
 
-        <p className="text-center text-text-secondary text-sm mt-6">
+        <p className="text-center text-text-secondary text-xs mt-12">
           *based on your filters consumption and campaign set up
         </p>
       </div>

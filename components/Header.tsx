@@ -1,12 +1,14 @@
 'use client'
 
 import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import Image from 'next/image'
 import CTAButton from './CTAButton'
 
 const navLinks = [
   { label: 'How It Works', href: '#how-it-works' },
   { label: 'Use Cases', href: '#use-cases' },
-  { label: 'Examples', href: '#examples' },
+  { label: 'Comments Examples', href: '#comments-examples' },
   { label: 'Pricing', href: '#pricing' },
 ]
 
@@ -18,10 +20,14 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2">
-            <span className="font-display text-2xl font-bold text-text-primary">
-              Li<span className="text-accent">Seller</span>
-            </span>
+          <a href="/" className="flex items-center">
+            <Image 
+              src="/logo-liseller.svg" 
+              alt="LiSeller" 
+              width={120} 
+              height={63}
+              className="h-12 md:h-14 w-auto"
+            />
           </a>
 
           {/* Desktop Navigation */}
@@ -40,7 +46,7 @@ export default function Header() {
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
             <a
-              href="/login"
+              href="https://app.liseller.com/login?from=login_top_menu"
               className="text-text-secondary hover:text-text-primary transition-colors text-sm font-medium"
             >
               Login
@@ -56,28 +62,11 @@ export default function Header() {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              {isMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
+            {isMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
           </button>
         </div>
 
@@ -96,7 +85,7 @@ export default function Header() {
                 </a>
               ))}
               <a
-                href="/login"
+                href="https://app.liseller.com/login?from=login_top_menu"
                 className="text-text-secondary hover:text-text-primary transition-colors text-base font-medium py-2"
               >
                 Login

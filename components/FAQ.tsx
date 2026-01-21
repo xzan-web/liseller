@@ -12,7 +12,7 @@ const faqItems = [
       },
       {
         q: 'How long does setup take?',
-        a: 'Most users complete setup in under 2 minutes. Just connect your LinkedIn and configure your first campaign.',
+        a: 'Most users complete setup in under 5 minutes. Just connect your LinkedIn and configure your first campaign.',
       },
       {
         q: 'What happens after the 7-day trial?',
@@ -30,6 +30,10 @@ const faqItems = [
       {
         q: 'Is this compliant with LinkedIn\'s Terms of Service?',
         a: 'Yes. Unlike screen-scraping tools, Liseller uses LinkedIn\'s official Marketing API. This is the same technology used by LinkedIn\'s own partners.',
+      },
+      {
+        q: 'What we access (and why) — for basic functionality',
+        a: 'Basic profile — to connect your account. Posting/commenting permissions — only to publish comments you approve (or auto-mode if enabled). Nothing else — we don\'t read your DMs. It\'s standard OAuth — you\'ll be redirected to LinkedIn to approve access. We never ask for your LinkedIn password.',
       },
     ],
   },
@@ -116,7 +120,7 @@ export default function FAQ() {
   return (
     <section className="py-16 md:py-24 bg-surface/30">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 md:mb-12">
+        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 md:mb-12 text-text-primary">
           Frequently Asked Questions
         </h2>
 
